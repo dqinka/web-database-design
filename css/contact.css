@@ -55,7 +55,7 @@ body {
 .contact-card,
 .contact-info {
   padding: 30px;
-  border: 1px solid grey;
+  border: 1px solid white;
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
@@ -111,15 +111,16 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: grey;
-  outline: 3px solid purple(217, 70, 101, 0.16);
+  outline: 3px solid grey(217, 70, 101, 0.16);
 }
 
 button {
   width: 100%;
   padding: 13px 18px;
   border: 0;
+  border-color: grey
   border-radius: 7px;
-  background: white;
+  background: white ;
   color: black;
   font: inherit;
   font-weight: 700;
