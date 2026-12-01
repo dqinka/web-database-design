@@ -16,10 +16,24 @@ body {
 }
 
 .brand {
-  color: whitesmoke;
-  font-size: 1.35px;
+  color: white;
+  font-size: 1.35rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-header nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: white;
 }
 
 .contact-page {
@@ -27,32 +41,33 @@ body {
   margin: 56px auto;
 }
 
-.introduction {
+.intro {
   max-width: 650px;
   margin: 0 auto 36px;
   text-align: center;
 }
 
-.queries {
+.eyebrow {
   margin-bottom: 8px;
-  color: grey;
-  font-size: 14px;
+  color: var(--accent);
+  font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
-.introduction h1 {
+.intro h1 {
   margin: 0 0 12px;
-  color: grey;
-  font-size: 32px;
+  color: var(--primary);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
   line-height: 1.15;
 }
 
-.introduction > p:last-child {
+.intro > p:last-child {
   margin: 0;
-  color: grey;
+  color: var(--muted);
 }
 
-.layout {
+.contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
   gap: 24px;
@@ -62,17 +77,17 @@ body {
 .contact-card,
 .contact-info {
   padding: 30px;
-  border: 1px solid;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: whitesmoke;
+  background: var(--surface);
   box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
 }
 
 .contact-card h2,
 .contact-info h2 {
   margin: 0 0 22px;
-  color: grey;
-  font-size: 11px;
+  color: var(--primary);
+  font-size: 1.4rem;
 }
 
 .form-row {
@@ -82,18 +97,18 @@ body {
 }
 
 .form-field {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .form-field label {
   display: block;
   margin-bottom: 7px;
-  font-size: 24px;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .form-field label span {
-  color: whitesmoke;
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -105,7 +120,7 @@ textarea {
   border: 1px solid var(--border);
   border-radius: 7px;
   background: white;
-  color: black;
+  color: var(--text);
   font: inherit;
 }
 
@@ -117,7 +132,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: white;
+  border-color: var(--accent);
   outline: 3px solid rgba(217, 70, 101, 0.16);
 }
 
@@ -126,8 +141,8 @@ button {
   padding: 13px 18px;
   border: 0;
   border-radius: 7px;
-  background: white;
-  color: purple;
+  background: var(--accent);
+  color: white;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -138,7 +153,7 @@ button:hover {
 }
 
 .contact-info > p {
-  color: grey;
+  color: var(--muted);
 }
 
 .info-item {
@@ -168,15 +183,15 @@ button:hover {
   margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
-  font-size: 20px;
+  font-size: 0.9rem;
 }
 
 .site-footer {
   padding: 20px;
-  color: darkgrey;
-  background: whitesmoke;
+  color: grey;
+  background: var(--primary);
   text-align: center;
-  font-size: 16px;
+  font-size: 0.9rem;
 }
 
 .site-footer p {
@@ -192,15 +207,6 @@ button:hover {
     grid-template-columns: 1fr;
   }
 }
-
-@media (max-width: 500px) {
-  .site-header {
-    padding: 14px 5%;
-  }
-
-  .site-header nav {
-    gap: 14px;
-  }
 
   .contact-card,
   .contact-info {
