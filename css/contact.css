@@ -1,7 +1,7 @@
 body {
   margin: 0;
   color: var(--text);
-  background: var(--background);
+  background: whitesmoke;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
@@ -12,7 +12,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--primary);
+  background: white ;
 }
 
 .brand {
@@ -33,24 +33,16 @@ body {
   text-align: center;
 }
 
-.queries {
-  margin-bottom: 8px;
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
 .introduction h1 {
   margin: 0 0 12px;
-  color: var(--primary);
+  color: black;
   font-size: clamp(2.2rem, 5vw, 3.2rem);
   line-height: 1.15;
 }
 
 .introduction > p:last-child {
   margin: 0;
-  color: var(--muted);
+  color: grey;
 }
 
 .layout {
@@ -63,7 +55,7 @@ body {
 .contact-card,
 .contact-info {
   padding: 30px;
-  border: 1px solid var(--border);
+  border: 1px solid grey;
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
@@ -94,7 +86,7 @@ body {
 }
 
 .form-field label span {
-  color: var(--muted);
+  color: light  grey;
   font-weight: 400;
 }
 
@@ -103,9 +95,9 @@ select,
 textarea {
   width: 100%;
   padding: 12px 13px;
-  border: 1px solid var(--border);
+  border: 1px solid grey;
   border-radius: 7px;
-  background: white;
+  background: whitesmoke;
   color: var(--text);
   font: inherit;
 }
@@ -118,7 +110,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--accent);
+  border-color: grey;
   outline: 3px solid purple(217, 70, 101, 0.16);
 }
 
@@ -127,8 +119,8 @@ button {
   padding: 13px 18px;
   border: 0;
   border-radius: 7px;
-  background: grey;
-  color: white;
+  background: white;
+  color: black;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -139,7 +131,7 @@ button:hover {
 }
 
 .contact-info > p {
-  color: black;
+  color: grey;
 }
 
 .info-item {
@@ -148,7 +140,7 @@ button:hover {
 
 .info-item h3 {
   margin: 0 0 4px;
-  color: var(--primary);
+  color: black;
   font-size: 1rem;
 }
 
@@ -157,7 +149,7 @@ button:hover {
 }
 
 .info-item a {
-  color: var(--accent);
+  color: purple;
   text-decoration: none;
 }
 
@@ -174,8 +166,8 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: grey;
-  background: var(--primary);
+  color: darkgrey;
+  background: lightgrey;
   text-align: center;
   font-size: 0.9rem;
 }
