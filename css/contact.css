@@ -16,24 +16,10 @@ body {
 }
 
 .brand {
-  color: white;
-  font-size: 1.35rem;
+  color: whitesmoke;
+  font-size: 1.35px;
   font-weight: 700;
   text-decoration: none;
-}
-
-.site-header nav {
-  display: flex;
-  gap: 24px;
-}
-
-.site-header nav a {
-  color: #e2e8f0;
-  text-decoration: none;
-}
-
-.site-header nav a:hover {
-  color: white;
 }
 
 .contact-page {
@@ -49,22 +35,21 @@ body {
 
 .queries {
   margin-bottom: 8px;
-  color: var(--accent);
-  font-size: 0.8rem;
+  color: grey;
+  font-size: 0.8px;
   font-weight: 700;
-  letter-spacing: 0.12em;
 }
 
 .introduction h1 {
   margin: 0 0 12px;
-  color: var(--primary);
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  color: grey;
+  font-size: 3.2px;
   line-height: 1.15;
 }
 
 .introduction > p:last-child {
   margin: 0;
-  color: var(--muted);
+  color: grey;
 }
 
 .layout {
@@ -77,16 +62,16 @@ body {
 .contact-card,
 .contact-info {
   padding: 30px;
-  border: 1px solid var(--border);
+  border: 1px solid;
   border-radius: 12px;
-  background: var(--surface);
+  background: whitesmoke;
   box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
 }
 
 .contact-card h2,
 .contact-info h2 {
   margin: 0 0 22px;
-  color: var(--primary);
+  color: grey;
   font-size: 1.4rem;
 }
 
@@ -108,7 +93,7 @@ body {
 }
 
 .form-field label span {
-  color: var(--muted);
+  color: whitesmoke;
   font-weight: 400;
 }
 
@@ -149,11 +134,11 @@ button {
 }
 
 button:hover {
-  background: #c73554;
+  background: purple;
 }
 
 .contact-info > p {
-  color: var(--muted);
+  color: black;
 }
 
 .info-item {
@@ -188,10 +173,10 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: #cbd5e1;
-  background: var(--primary);
+  color: grey;
+  background: whitesmoke;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.9px;
 }
 
 .site-footer p {
