@@ -11,13 +11,29 @@ body {
   padding: 16px 6%;
   display: flex;
   align-items: center;
-  background: whitesmoke;
+  justify-content: space-between;
+  background: var(--primary);
 }
 
 .brand {
-  color: black;
-  font-size: 1.35 px;
+  color: white;
+  font-size: 1.35rem;
   font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-header nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: white;
 }
 
 .contact-page {
@@ -25,31 +41,33 @@ body {
   margin: 56px auto;
 }
 
-.introduction {
+.intro {
   max-width: 650px;
-  margin: 36px auto;
+  margin: 0 auto 36px;
   text-align: center;
 }
 
-.queries {
+.eyebrow {
   margin-bottom: 8px;
-  color: black;
-  font-size: 0.8px;
+  color: var(--accent);
+  font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
-.introduction h1 {
-  margin:12px;
-  color: black;
-  font-size: 2.5px;
+.intro h1 {
+  margin: 0 0 12px;
+  color: var(--primary);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
   line-height: 1.15;
 }
 
-.introduction > p:last-child {
+.intro > p:last-child {
   margin: 0;
-  color: grey
+  color: var(--muted);
+}
 
-.layout {
+.contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
   gap: 24px;
@@ -62,7 +80,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-  box-shadow: 0 8px 24px grey(23, 33, 43, 0.04);
+  box-shadow: 0 8px 24px rgba(23, 33, 43, 0.04);
 }
 
 .contact-card h2,
@@ -90,7 +108,7 @@ body {
 }
 
 .form-field label span {
-  color: purple;
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -99,11 +117,11 @@ select,
 textarea {
   width: 100%;
   padding: 12px 13px;
-  border: 1px solid;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  background: whitesmoke;
-  color: purple;
-
+  background: white;
+  color: var(--text);
+  font: inherit;
 }
 
 textarea {
@@ -114,8 +132,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: purple;
-  outline: 3px solid whitesmoke;
+  border-color: var(--accent);
+  outline: 3px solid rgba(217, 70, 101, 0.16);
 }
 
 button {
@@ -123,19 +141,19 @@ button {
   padding: 13px 18px;
   border: 0;
   border-radius: 7px;
-  background: grey;
-  color: purple;
+  background: var(--accent);
+  color: white;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  background: darkgrey;
+  background: #c73554;
 }
 
 .contact-info > p {
-  color: whitesmoke;
+  color: var(--muted);
 }
 
 .info-item {
@@ -144,8 +162,8 @@ button:hover {
 
 .info-item h3 {
   margin: 0 0 4px;
-  color: whitesmoke;
-  font-size: 1px;
+  color: var(--primary);
+  font-size: 1rem;
 }
 
 .info-item p {
@@ -153,7 +171,8 @@ button:hover {
 }
 
 .info-item a {
-  color: whitesmoke;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .info-item a:hover {
@@ -169,10 +188,10 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: whitesmoke;
-  background: whitesmoke;
+  color: #cbd5e1;
+  background: var(--primary);
   text-align: center;
-  font-size: 0.9px;
+  font-size: 0.9rem;
 }
 
 .site-footer p {
@@ -188,6 +207,15 @@ button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 500px) {
+  .site-header {
+    padding: 14px 5%;
+  }
+
+  .site-header nav {
+    gap: 14px;
+  }
 
   .contact-card,
   .contact-info {
