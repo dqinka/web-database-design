@@ -36,14 +36,14 @@ body {
 .queries {
   margin-bottom: 8px;
   color: grey;
-  font-size: 0.8px;
+  font-size: 6px;
   font-weight: 700;
 }
 
 .introduction h1 {
   margin: 0 0 12px;
   color: grey;
-  font-size: 3.2px;
+  font-size: 24px;
   line-height: 1.15;
 }
 
@@ -72,7 +72,7 @@ body {
 .contact-info h2 {
   margin: 0 0 22px;
   color: grey;
-  font-size: 1.4rem;
+  font-size: 11px;
 }
 
 .form-row {
@@ -88,7 +88,7 @@ body {
 .form-field label {
   display: block;
   margin-bottom: 7px;
-  font-size: 0.95rem;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -127,14 +127,14 @@ button {
   border: 0;
   border-radius: 7px;
   background: var(--accent);
-  color: white;
+  color: purple;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  background: purple;
+  background: greenyellow;
 }
 
 .contact-info > p {
@@ -173,10 +173,10 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: grey;
+  color: darkgrey;
   background: whitesmoke;
   text-align: center;
-  font-size: 0.9px;
+  font-size: 5px;
 }
 
 .site-footer p {
