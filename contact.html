@@ -27,5 +27,82 @@
      </nav>
     <!--navbar-->
 
+ <main class="contact-page">
+    <section class="intro">
+      <p class="eyebrow">Let us know about any queries you might have!</p>
+      <h1>Contact us</h1>
+      <p>Have a question about an order, sizing, or our products? Send us a message and we will get back to you.</p>
+    </section>
+
+    <div class="contact-layout">
+      <section class="contact-card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Send us a message</h2>
+
+        <form action="#" method="post">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="order-number">Order number <span>(optional)</span></label>
+            <input type="text" id="order-number" name="order-number">
+          </div>
+
+          <div class="form-field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="" selected disabled>Choose a subject</option>
+              <option value="order">Order status</option>
+              <option value="return">Returns or exchanges</option>
+              <option value="sizing">Sizing and products</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Queries or comments
+            </label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button type="submit">Send us a message</button>
+        </form>
+      </section>
+
+      <aside class="contact-info" aria-labelledby="info-heading">
+        <h2 id="info-heading">Get in touch</h2>
+        <p>Our team is happy to help answer any of your questions.</p>
+
+        <div class="info-item">
+          <h3>Email</h3>
+          <a href="mailto:support@fashionhub.example">support@stylehub.com</a>
+        </div>
+
+        <div class="info-item">
+          <h3>Phone</h3>
+          <a href="tel:+18005550123">+353 1 555 0123</a>
+        </div>
+
+        <div class="info-item">
+          <h3>Hours</h3>
+          <p>Monday-Friday<br>9:00 AM-5:00 PM</p>
+        </div>
+
+        <p class="response-note">We usually reply within 1-2 business days.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Style Hub. All rights reserved.</p>
+  </footer>
     </body>
 </html>
