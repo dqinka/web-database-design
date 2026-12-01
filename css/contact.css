@@ -144,7 +144,7 @@ button:hover {
 
 .info-item h3 {
   margin: 0 0 4px;
-  color: grey;
+  color: whitesmoke;
   font-size: 1px;
 }
 
@@ -153,7 +153,7 @@ button:hover {
 }
 
 .info-item a {
-  color: grey;
+  color: whitesmoke;
 }
 
 .info-item a:hover {
@@ -169,8 +169,8 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: black;
-  background: lightgrey;
+  color: whitesmoke;
+  background: whitesmoke;
   text-align: center;
   font-size: 0.9px;
 }
