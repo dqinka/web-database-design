@@ -90,9 +90,6 @@ body {
   font-weight: 400;
 }
 
-input,
-select,
-textarea {
 .contact-card input,
 .contact-card select,
 .contact-card textarea {
@@ -105,29 +102,22 @@ textarea {
   font: inherit;
 }
 
-textarea {
 .contact-card textarea {
   min-height: 140px;
   resize: vertical;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
 .contact-card input:focus,
 .contact-card select:focus,
 .contact-card textarea:focus {
   border-color: grey;
-  outline: 3px solid grey(217, 70, 101, 0.16);
   outline: 3px solid rgba(217, 70, 101, 0.16);
 }
 
-button {
 .contact-card button{
   width: 100%;
   padding: 13px 18px;
   border: 0;
-  border-color: grey
   border-color: grey;
   border-radius: 7px;
   background: white ;
@@ -137,7 +127,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
 .contact-card button:hover {
   background: grey;
 }
@@ -206,3 +195,4 @@ button:hover {
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
