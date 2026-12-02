@@ -1,8 +1,9 @@
 body {
- font-family: Arial, Helvetica, sans-serif;
-    background: whitesmoke;
-    color: black;
-    align-items: center;
+  margin: 0;
+  color: var(--text);
+  background: whitesmoke;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
 .brand {
@@ -14,25 +15,26 @@ body {
 
 .contact-page {
   width: min(100% - 40px, 1055px);
-  margin: 0 auto;
+  margin: 56px auto;
 }
 
 .introduction {
- text-align: center;
-    padding: 70px 20px 50px;
-    background: whitesmoke;
+  max-width: 650px;
+  margin: 0 auto 36px;
+  text-align: center;
+  padding: 70px 20px 50px;
 }
 
 .introduction h1 {
+  margin-bottom: 0 0 12px;
+  color: black;
   font-size: 42px;
-    margin-bottom: 15px;
-    text-align: center;
+  line-height: 1.15;
 }
 
 .introduction > p:last-child {
-   color: grey;
-    font-size: 16px;
-    text-align: center;
+  margin: 0;
+  color: grey;
 }
 
 .layout {
