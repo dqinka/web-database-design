@@ -6,13 +6,6 @@ body {
   line-height: 1.6;
 }
 
-.brand {
-  color: whitesmoke;
-  font-size: 1.35rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .contact-page {
   width: min(100% - 40px, 1050px);
   margin: 56px auto;
