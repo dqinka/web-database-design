@@ -28,6 +28,165 @@
      </nav>
     <!--navbar-->
 
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">NEW SEASON COLLECTION</p>
+        <h1>Clothing designs that feels<br>uniquely you.</h1>
+        <p>Discover modern, comfortable clothing made for every occasion.</p>
+        <a class="primary-button" href="#featured">Shop our collection</a>
+      </div>
+    </section>
+
+    <section class="categories" aria-labelledby="category-heading">
+      <h2 id="category-heading">Shop by category</h2>
+
+      <div class="category-grid">
+        <a class="category-card" href="#">
+          <div class="category-image women">Women</div>
+          <h3>Women</h3>
+        </a>
+
+        <a class="category-card" href="#">
+          <div class="category-image men">Men</div>
+          <h3>Men</h3>
+        </a>
+
+        <a class="category-card" href="#">
+          <div class="category-image accessories">Accessories</div>
+          <h3>Accessories</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <h2 id="featured-heading">Featured products</h2>
+        <a href="#">View all</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image image-one">
+            <span class="sale-label">New</span>
+          </div>
+          <h3>Classic Linen Shirt</h3>
+          <p class="price">$48.00</p>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image image-two">
+            <span class="sale-label">Popular</span>
+          </div>
+          <h3>Everyday Denim Jacket</h3>
+          <p class="price">$72.00</p>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image image-three"></div>
+          <h3>Minimal Cotton Dress</h3>
+          <p class="price">$59.00</p>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image image-four"></div>
+          <h3>Relaxed Summer Set</h3>
+          <p class="price">$65.00</p>
+          <button class="add-to-cart" type="button">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <article>
+        <h3>Free Shipping</h3>
+        <p>On all orders over $75</p>
+      </article>
+
+      <article>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy</p>
+      </article>
+
+      <article>
+        <h3>Secure Checkout</h3>
+        <p>Safe and protected payments</p>
+      </article>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <h2>Join our community</h2>
+        <p>Get new arrivals and exclusive offers by email.</p>
+      </div>
+
+      <form class="newsletter-form">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          placeholder="Enter your email"
+          required
+        >
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <a class="brand" href="index.html">Fashion Hub</a>
+        <p>Modern clothing for everyday life.</p>
+      </div>
+
+      <div>
+        <h3>Shop</h3>
+        <a href="#">Women</a>
+        <a href="#">Men</a>
+        <a href="#">Accessories</a>
+      </div>
+
+      <div>
+        <h3>Help</h3>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Returns</a>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; 2026 Fashion Hub. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    let cartCount = 0;
+    const cartCountElement = document.querySelector("#cart-count");
+
+    document.querySelectorAll(".add-to-cart").forEach((button) => {
+      button.addEventListener("click", () => {
+        cartCount += 1;
+        cartCountElement.textContent = cartCount;
+        button.textContent = "Added!";
+        setTimeout(() => {
+          button.textContent = "Add to cart";
+        }, 1200);
+      });
+    });
+
+    document.querySelector(".newsletter-form").addEventListener("submit", (event) => {
+      event.preventEvent();
+    });
+  </script>
 
     <footer class="site-footer">
 
