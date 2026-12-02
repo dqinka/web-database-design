@@ -4,6 +4,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+site-header {
+  min-height: 72px;
+  padding: 16px max(20px, calc((100% - 1050px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+}
+
 .introduction {
   max-width: 650px;
   margin: 0 auto 36px;
@@ -95,7 +104,7 @@ button {
   width: 100%;
   padding: 13px 18px;
   border: 0;
-  border-color: grey
+  border-color: grey;
   border-radius: 7px;
   background: white ;
   color: black;
