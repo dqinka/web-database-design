@@ -1,9 +1,8 @@
 body {
-  margin: 0;
-  color: var(--text);
-  background: whitesmoke;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+ font-family: Arial, Helvetica, sans-serif;
+    background: whitesmoke;
+    color: black;
+    align-items: center;
 }
 
 .brand {
@@ -15,7 +14,7 @@ body {
 
 .contact-page {
   width: min(100% - 40px, 1055px);
-  margin: 56px auto;
+  margin: 0 auto;
 }
 
 .introduction {
