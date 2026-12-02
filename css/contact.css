@@ -6,15 +6,6 @@ body {
   line-height: 1.6;
 }
 
-.site-header {
-  min-height: 72px;
-  padding: 16px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white ;
-}
-
 .brand {
   color: whitesmoke;
   font-size: 1.35rem;
@@ -23,7 +14,7 @@ body {
 }
 
 .contact-page {
-  width: min(100% - 40px, 105px);
+  width: min(100% - 40px, 1050px);
   margin: 56px auto;
 }
 
@@ -168,7 +159,7 @@ button:hover {
 .site-footer {
   padding: 20px;
   color: darkgrey;
-  background: whitesmoke;
+  background: lightgrey;
   text-align: center;
   font-size: 0.9rem;
 }
