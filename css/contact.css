@@ -1,16 +1,30 @@
 body {
+  margin: 0;
   color: var(--text);
   background: whitesmoke;
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
-site-header {
+.site-header {
   min-height: 72px;
-  padding: 16px max(20px, calc((100% - 1050px) / 2));
+  padding: 16px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--primary);
+  background: white ;
+}
+
+.brand {
+  color: whitesmoke;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-page {
+  width: min(100% - 40px, 1050px);
+  margin: 56px auto;
 }
 
 .introduction {
@@ -22,7 +36,7 @@ site-header {
 .introduction h1 {
   margin: 0 0 12px;
   color: black;
-  font-size: 42px;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
   line-height: 1.15;
 }
 
@@ -79,6 +93,9 @@ site-header {
 input,
 select,
 textarea {
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
   width: 100%;
   padding: 12px 13px;
   border: 1px solid grey;
@@ -89,6 +106,7 @@ textarea {
 }
 
 textarea {
+.contact-card textarea {
   min-height: 140px;
   resize: vertical;
 }
@@ -96,14 +114,20 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
+.contact-card input:focus,
+.contact-card select:focus,
+.contact-card textarea:focus {
   border-color: grey;
   outline: 3px solid grey(217, 70, 101, 0.16);
+  outline: 3px solid rgba(217, 70, 101, 0.16);
 }
 
 button {
+.contact-card button{
   width: 100%;
   padding: 13px 18px;
   border: 0;
+  border-color: grey
   border-color: grey;
   border-radius: 7px;
   background: white ;
@@ -114,6 +138,7 @@ button {
 }
 
 button:hover {
+.contact-card button:hover {
   background: grey;
 }
 
@@ -153,7 +178,7 @@ button:hover {
 
 .site-footer {
   padding: 20px;
-  color: darkgrey;
+  color: whitesmoke;
   background: lightgrey;
   text-align: center;
   font-size: 0.9rem;
@@ -163,10 +188,15 @@ button:hover {
   margin: 0;
 }
 
+@media (max-width: 700px) {
+  .contact-page {
+    margin: 36px auto;
+  }
 
   .contact-layout {
     grid-template-columns: 1fr;
   }
+}
 
   .contact-card,
   .contact-info {
@@ -176,4 +206,3 @@ button:hover {
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
-  }
