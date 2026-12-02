@@ -75,7 +75,7 @@ body {
 }
 
 .form-field {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .form-field label {
@@ -86,65 +86,50 @@ body {
 }
 
 .form-field label span {
-  color: black;
+  color: var(--muted);
   font-weight: 400;
 }
 
 input,
 select,
 textarea {
-.contact-card input,
-.contact-card select,
-.contact-card textarea {
   width: 100%;
   padding: 12px 13px;
-  border: 1px solid grey;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  background: whitesmoke;
+  background: white;
   color: var(--text);
   font: inherit;
 }
-}
 
 textarea {
-.contact-card textarea {
   min-height: 140px;
   resize: vertical;
-}
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-.contact-card input:focus,
-.contact-card select:focus,
-.contact-card textarea:focus {
-  border-color: grey;
-  outline: 3px solid grey(217, 70, 101, 0.16);
+  border-color: var(--accent);
   outline: 3px solid rgba(217, 70, 101, 0.16);
 }
-}
+
 button {
-.contact-card button{
   width: 100%;
   padding: 13px 18px;
   border: 0;
-  border-color: grey;
-  border-color: grey;
   border-radius: 7px;
-  background: white ;
-  color: black;
+  background: var(--accent);
+  color: white;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
-}
 
 button:hover {
-.contact-card button:hover {
   background: grey;
 }
-}
+
 
 .contact-info > p {
   color: grey;
