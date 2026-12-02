@@ -136,8 +136,8 @@ a {
   padding: 12px 18px;
   border: 0;
   border-radius: 0 6px 6px 0;
-  background: grey;
-  color: purple;
+  background: rgb(237, 157, 229);
+  color: black;
   font-weight: 700;
   cursor: pointer;
 }
