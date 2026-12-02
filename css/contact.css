@@ -34,7 +34,7 @@ body {
 }
 
 .introduction h1 {
-  margin: 2 0 10px;
+  margin: 1 0 10px;
   color: var(--primary);
   font-size: 35px;
   line-height: 1.15;
