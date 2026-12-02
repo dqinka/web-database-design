@@ -136,8 +136,8 @@ a {
   padding: 12px 18px;
   border: 0;
   border-radius: 0 6px 6px 0;
-  background: var(--accent);
-  color: white;
+  background: grey;
+  color: purple;
   font-weight: 700;
   cursor: pointer;
 }
@@ -174,8 +174,6 @@ a {
   .benefits {
     grid-template-columns: 1fr;
   }
-
-
 
   .newsletter {
     padding: 40px 20px;
