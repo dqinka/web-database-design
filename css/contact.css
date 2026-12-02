@@ -165,18 +165,6 @@ body {
   font-size: 0.9rem;
 }
 
-.site-footer {
-  padding: 20px;
-  color: whitesmoke;
-  background: lightgrey;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.site-footer p {
-  margin: 0;
-}
-
 @media (max-width: 700px) {
   .contact-page {
     margin: 36px auto;
