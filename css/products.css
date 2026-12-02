@@ -2,10 +2,10 @@
 /* Products page */
 
 body {
+    box-sizing: border-box;
     font-family: Arial, sans-serif;
     background-color: #fff8f8;
     margin: 0;
-    padding: 20px;
 }
 
 h1, h2 {
