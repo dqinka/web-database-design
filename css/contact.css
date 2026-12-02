@@ -6,15 +6,6 @@ body {
   line-height: 1.6;
 }
 
-.site-header {
-  min-height: 72px;
-  padding: 16px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white ;
-}
-
 .brand {
   color: whitesmoke;
   font-size: 1.35rem;
@@ -23,7 +14,7 @@ body {
 }
 
 .contact-page {
-  width: min(100% - 40px, 1050px);
+  width: min(100% - 40px, 1055px);
   margin: 56px auto;
 }
 
@@ -36,7 +27,7 @@ body {
 .introduction h1 {
   margin: 0 0 12px;
   color: black;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-size: 42px;
   line-height: 1.15;
 }
 
@@ -90,9 +81,9 @@ body {
   font-weight: 400;
 }
 
-.contact-card input,
-.contact-card select,
-.contact-card textarea {
+input,
+select,
+textarea {
   width: 100%;
   padding: 12px 13px;
   border: 1px solid grey;
@@ -102,23 +93,23 @@ body {
   font: inherit;
 }
 
-.contact-card textarea {
+textarea {
   min-height: 140px;
   resize: vertical;
 }
 
-.contact-card input:focus,
-.contact-card select:focus,
-.contact-card textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   border-color: grey;
-  outline: 3px solid rgba(217, 70, 101, 0.16);
+  outline: 3px solid grey(217, 70, 101, 0.16);
 }
 
-.contact-card button{
+button {
   width: 100%;
   padding: 13px 18px;
   border: 0;
-  border-color: grey;
+  border-color: grey
   border-radius: 7px;
   background: white ;
   color: black;
@@ -127,7 +118,7 @@ body {
   cursor: pointer;
 }
 
-.contact-card button:hover {
+button:hover {
   background: grey;
 }
 
@@ -163,6 +154,18 @@ body {
   padding-top: 18px;
   border-top: 1px solid purple;
   font-size: 0.9rem;
+}
+
+.site-footer {
+  padding: 20px;
+  color: darkgrey;
+  background: whitesmoke;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 @media (max-width: 700px) {
