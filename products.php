@@ -75,13 +75,14 @@ if (!$result) {
 
     <link rel="stylesheet" href="css/navigator.css">
     <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
 
 <!-- Navigation bar -->
 <nav>
-    <img src="images/Shop-Icon.png" alt="Shop Icon">
+    <img src="images/UniquelyULogo (1).png" alt="Brand Logo" width="120px" height="100px" style="margin-top: 10px;">
 
     <ul>
         <li><a href="index.html">Home</a></li>
