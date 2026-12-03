@@ -82,12 +82,12 @@ if (!$result) {
 
 <!-- Navigation bar -->
 <nav>
-    <img src="images/UniquelyULogo (1).png" alt="Brand Logo" width="120px" height="100px" style="margin-top: 10px;">
+    <img src="images/UniquelyULogo (1).png" alt="Brand Logo">
 
     <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="products.php">Products</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="faq.php">FAQ</a></li>
         <li><a href="contact.html">Contact Us</a></li>
     </ul>
 <form class="search-box" method="GET" action="products.php">

@@ -11,8 +11,10 @@ nav {
 }
 
 nav img {
-    max-width: 17rem;
+    max-width: 120px;
+    max-height: 100px;
     margin-left: 5rem;
+    margin-top: 10px;
 }
 
 nav ul {
