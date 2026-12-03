@@ -12,17 +12,12 @@ body {
 }
 
 header {
-    background: whitesmoke;
-    color: purple;
-    padding: 25px 8%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header h2 {
-    letter-spacing: 2px;
+  min-height: 72px;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white ;
 }
 
 .title {
