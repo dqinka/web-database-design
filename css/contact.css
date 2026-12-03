@@ -29,20 +29,20 @@ body {
 
 .introduction {
   max-width: 650px;
-  margin: 0 auto 36px;
+  margin: 0 auto;
   text-align: center;
 }
 
 .introduction h1 {
-  margin: 0 0 12px;
-  color: black;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 1 0 10px;
+  color: var(--primary);
+  font-size: 35px;
   line-height: 1.15;
 }
 
 .introduction > p:last-child {
-  margin: 0;
-  color: grey;
+    margin: 0;
+  color: var(--muted);
 }
 
 .layout {
@@ -163,6 +163,18 @@ body {
   padding-top: 18px;
   border-top: 1px solid purple;
   font-size: 0.9rem;
+}
+
+.site-footer {
+  padding: 20px;
+  color: whitesmoke;
+  background: lightgrey;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 @media (max-width: 700px) {
