@@ -3,6 +3,7 @@ body {
     background: whitesmoke;
     color: black;
     align-items: center;
+    line-spacing: 1.6;
 }
 
 .intro {
