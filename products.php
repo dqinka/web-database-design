@@ -1,123 +1,255 @@
 
+<?php
+require_once "connect.php";
+
+// Get the filters selected by the customer
+$category = $_GET['category'] ?? 'all';
+$size = $_GET['size'] ?? 'all';
+$colour = $_GET['colour'] ?? 'all';
+$search = trim($_GET['search'] ?? '');
+
+// Convert category selection into its database ID
+$category_id = ($category == 'all') ? 0 : (int)$category;
+
+// SQL query to retrieve products matching the filters
+$sql = "SELECT p.*, c.category_name
+        FROM products p
+        JOIN categories c ON p.category_id = c.category_id
+        WHERE (? = 0 OR p.category_id = ?)
+        AND (? = 'all' OR EXISTS (
+            SELECT 1 FROM product_variants pv
+            WHERE pv.product_id = p.product_id
+            AND pv.size = ?
+        ))
+                AND (? = 'all' OR EXISTS (
+            SELECT 1 FROM product_variants pv
+            WHERE pv.product_id = p.product_id
+            AND LOWER(pv.colour) = LOWER(?)
+        ))
+        AND (? = '' OR p.product_name LIKE ?)
+        ORDER BY p.product_id";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+if (!$stmt) {
+    exit("Sorry, we couldn't load the products right now. Please try again later.");
+}
+
+// Pass the selected filters safely into the query
+$search_term = "%" . $search . "%";
+
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "iissssss",
+    $category_id,
+    $category_id,
+    $size,
+    $size,
+    $colour,
+    $colour,
+    $search,
+    $search_term
+);
+
+
+// Execute the query
+if (!mysqli_stmt_execute($stmt)) {
+    exit("Sorry, we couldn't retrieve the products right now. Please try again later.");
+}
+
+$result = mysqli_stmt_get_result($stmt);
+
+if (!$result) {
+    exit("Sorry, we couldn't display the products right now. Please try again later.");
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>Clothing Store - Products</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Page</title>
+
+    <link rel="stylesheet" href="css/navigator.css">
+    <link rel="stylesheet" href="css/products.css">
 </head>
+
 <body>
 
-    <h1>Our Clothing Collection</h1>
-    <p>Explore our latest clothing styles!</p>
+<!-- Navigation bar -->
+<nav>
+    <img src="images/Shop-Icon.png" alt="Shop Icon">
 
-    <h2>Shop Our Products</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.php">Products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+<form class="search-box" method="GET" action="products.php">
 
-    
-    <div class="product-filters">
+    <input type="hidden" name="category" value="<?php echo htmlspecialchars($category); ?>">
+    <input type="hidden" name="size" value="<?php echo htmlspecialchars($size); ?>">
+    <input type="hidden" name="colour" value="<?php echo htmlspecialchars($colour); ?>">
 
-        <h3>Filter Products</h3>
+    <input
+        type="search"
+        name="search"
+        placeholder="Search..."
+        aria-label="Search products"
+        value="<?php echo htmlspecialchars($search); ?>"
+    >
 
-        <label for="category">Clothing Type:</label>
-        <select id="category" name="category">
-            <option value="all">All Clothing</option>
-            <option value="dresses">Dresses</option>
-            <option value="tops">Tops</option>
-            <option value="jeans">Jeans</option>
-        </select>
+    <button type="submit">
+        <img src="images/Search-Icon.png" alt="Search">
+    </button>
 
-        <label for="filter-size">Size:</label>
-        <select id="filter-size" name="size">
-            <option value="all">All Sizes</option>
-            <option value="S">Small</option>
-            <option value="M">Medium</option>
-            <option value="L">Large</option>
-        </select>
+</form>
+</nav>
 
-        <label for="colour">Colour:</label>
-        <select id="colour" name="colour">
-            <option value="all">All Colours</option>
-            <option value="black">Black</option>
-            <option value="white">White</option>
-            <option value="pink">Pink</option>
-            <option value="blue">Blue</option>
-        </select>
+<h1>Our Clothing Collection</h1>
+<p>Explore our latest clothing styles!</p>
+<h2>Shop Our Products</h2>
 
-    </div>
+<!-- Product filters -->
+<form class="product-filters" method="GET" action="products.php">
+<input type="hidden" name="search" value="<?php echo htmlspecialchars($search); ?>">
 
+    <h3>Filter Products</h3>
 
-    <div class="product-card">
+    <label for="category">Clothing Type:</label>
+    <select id="category" name="category">
+        <option value="all">All Clothing</option>
+        <option value="1" <?php if ($category == '1') echo 'selected'; ?>>Dresses</option>
+        <option value="2" <?php if ($category == '2') echo 'selected'; ?>>Tops</option>
+        <option value="3" <?php if ($category == '3') echo 'selected'; ?>>Jeans</option>
+    </select>
 
-        <h3>Black Dress</h3>
-        <p>Price: €40.00</p>
+    <label for="filter-size">Size:</label>
+    <select id="filter-size" name="size">
+        <option value="all">All Sizes</option>
+        <option value="S" <?php if ($size == 'S') echo 'selected'; ?>>Small</option>
+        <option value="M" <?php if ($size == 'M') echo 'selected'; ?>>Medium</option>
+        <option value="L" <?php if ($size == 'L') echo 'selected'; ?>>Large</option>
+        <option value="XL" <?php if ($size == 'XL') echo 'selected'; ?>>XL</option>
+        <option value="14" <?php if ($size == '14') echo 'selected'; ?>>14</option>
+        <option value="16" <?php if ($size == '16') echo 'selected'; ?>>16</option>
+        <option value="18" <?php if ($size == '18') echo 'selected'; ?>>18</option>
+    </select>
 
-        <label for="size1">Select Size:</label>
-        <select id="size1" name="size1">
-            <option value="S">Small</option>
-            <option value="M">Medium</option>
-            <option value="L">Large</option>
-        </select>
+    <label for="colour">Colour:</label>
+    <select id="colour" name="colour">
+        <option value="all">All Colours</option>
+        <option value="Black" <?php if ($colour == 'Black') echo 'selected'; ?>>Black</option>
+        <option value="White" <?php if ($colour == 'White') echo 'selected'; ?>>White</option>
+        <option value="Pink" <?php if ($colour == 'Pink') echo 'selected'; ?>>Pink</option>
+        <option value="Blue" <?php if ($colour == 'Blue') echo 'selected'; ?>>Blue</option>
+    </select>
 
-        <p>Colour: Black</p>
+    <button type="submit">Apply Filters</button>
+    <a href="products.php">Clear Filters</a>
 
-    </div>
+</form>
 
-    <hr>
+<!-- Display products retrieved from the database -->
 
-    
-    <div class="product-card">
+<?php if (mysqli_num_rows($result) > 0): ?>
 
-        <h3>Pink Top</h3>
-        <p>Price: €20.00</p>
+    <?php while ($product = mysqli_fetch_assoc($result)): ?>
 
-        <label for="size2">Select Size:</label>
-        <select id="size2" name="size2">
-            <option value="S">Small</option>
-            <option value="M">Medium</option>
-            <option value="L">Large</option>
-        </select>
+        <?php
+        // Retrieve sizes, colours and stock for this product
+        $variant_sql = "SELECT size, colour, stock_qty
+                        FROM product_variants
+                        WHERE product_id = ?
+                        ORDER BY variant_id";
 
-        <p>Colour: Pink</p>
+       
+$variant_stmt = mysqli_prepare($conn, $variant_sql);
 
-    </div>
+if (!$variant_stmt) {
+    exit("Sorry, we couldn't load the product details right now. Please try again later.");
+}
 
-    <hr>
+mysqli_stmt_bind_param(
+    $variant_stmt,
+    "i",
+    $product['product_id']
+);
 
-   
-    <div class="product-card">
+if (!mysqli_stmt_execute($variant_stmt)) {
+    exit("Sorry, we couldn't load the product details right now. Please try again later.");
+}
 
-        <h3>Blue Jeans</h3>
-        <p>Price: €45.00</p>
+$variant_result = mysqli_stmt_get_result($variant_stmt);
 
-        <label for="size3">Select Size:</label>
-        <select id="size3" name="size3">
-            <option value="S">Small</option>
-            <option value="M">Medium</option>
-            <option value="L">Large</option>
-        </select>
+if (!$variant_result) {
+    exit("Sorry, we couldn't display the product details right now. Please try again later.");
+}
+        $sizes = [];
+        $colours = [];
 
-        <p>Colour: Blue</p>
+        while ($variant = mysqli_fetch_assoc($variant_result)) {
+            $sizes[$variant['size']] = $variant['stock_qty'];
 
-    </div>
+            if (!in_array($variant['colour'], $colours)) {
+                $colours[] = $variant['colour'];
+            }
+        }
+        ?>
 
-    <hr>
+        <div class="product-card"
+             data-category="<?php echo htmlspecialchars($product['category_name']); ?>"
+             data-colour="<?php echo htmlspecialchars(implode(',', $colours)); ?>">
 
-   
-    <div class="product-card">
+            <h3><?php echo htmlspecialchars($product['product_name']); ?></h3>
 
-        <h3>White Shirt</h3>
-        <p>Price: €25.00</p>
+            <img
+                src="<?php echo htmlspecialchars($product['image_url']); ?>"
+                alt="<?php echo htmlspecialchars($product['product_name']); ?>"
+                width="200"
+            >
 
-        <label for="size4">Select Size:</label>
-        <select id="size4" name="size4">
-            <option value="S">Small</option>
-            <option value="M">Medium</option>
-            <option value="L">Large</option>
-        </select>
+            <p>
+                Price: €<?php echo number_format($product['price'], 2); ?>
+            </p>
 
-        <p>Colour: White</p>
+            <label>Select Size:</label>
 
-    </div>
+            <select>
+                <?php foreach ($sizes as $available_size => $stock): ?>
+                    <option value="<?php echo htmlspecialchars($available_size); ?>">
+                        <?php echo htmlspecialchars($available_size); ?>
+                        (<?php echo (int)$stock; ?> in stock)
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <p>
+                Colour: <?php echo htmlspecialchars(implode(', ', $colours)); ?>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <?php mysqli_stmt_close($variant_stmt); ?>
+
+    <?php endwhile; ?>
+
+<?php else: ?>
+
+    <p>No products found matching your filters.</p>
+
+<?php endif; ?>
 
 </body>
 </html>
+
+<?php
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
+?>

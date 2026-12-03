@@ -2,13 +2,12 @@
 $host = "localhost";
 $user = "root";
 $password = "";                  // XAMPP default is empty
-$database = "db_ET4132_Group1";  // create this in phpMyAdmin first
+$database = "db_et4132_group1";  // create this in phpMyAdmin first
 
 $conn = mysqli_connect($host, $user, $password, $database);
 
 if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
+    exit("Sorry, we are unable to connect to the database right now. Please try again later.");
 }
 
-echo "Connected successfully!";
 ?>
